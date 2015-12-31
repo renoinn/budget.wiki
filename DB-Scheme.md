@@ -26,7 +26,7 @@
         type varchar(10) not null, # 私費か経費か
         category varchar(100),
         amount bigint not null,
-        usage varchar(1000),
+        memo varchar(1000),
         create timestamp not null default current_timestamp,
         delete_flag enum('Y', 'N') not null default 'N',
         primary key (spend_id),
@@ -42,11 +42,26 @@
         type varchar(10) not null, # 私費か経費か
         category varchar(100),
         amount bigint not null,
-        usage varchar(1000),
+        memo varchar(1000),
         frequency varchar(10) not null, # daily / monthly / yearly
         create timestamp not null default current_timestamp,
         delete_flag enum('Y', 'N') not null default 'N',
-        primary key (spend_id),
+        primary key (fixed_id),
+        index (user_id),
+        index (category),
+        index (delete_flag),
+        index (created)
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+
+    create table income (
+        income_id bigint unsigned not null auto_increment,
+        user_id bigint unsigned not null,
+        category varchar(100),
+        amount bigint not null,
+        memo varchar(1000),
+        create timestamp not null default current_timestamp,
+        delete_flag enum('Y', 'N') not null default 'N',
+        primary key (income_id),
         index (user_id),
         index (category),
         index (delete_flag),
